@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>Leonie's Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- TITLE SCREEN -->
+  <div class="screen screen-title" id="screenTitle">
+    <div class="allInOne">
+      <img src="title_screen.png" class="title-img" alt="Leonie's Game title" />
+
+      <img
+        src="https://image.ibb.co/cLO7sy/t_SRf_El0f_RCm6p_Euk_ESIv_Q.png"
+        class="napkin-img"
+        alt="napkin"
+      />
+
+      <section>
+        <img
+          src="https://image.ibb.co/guboFJ/arrow.png"
+          id="arrow"
+          class="arrow-img"
+          alt="arrow"
+        />
+        <p id="pressStart" onclick="startGame()">PRESS START</p>
+      </section>
+
+      <footer>&copy; MADE BY ROGER</footer>
+    </div>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div class="screen screen-game hidden" id="screenGame">
+    <div class="canvasContainer">
+      <div id="score" class="score">0</div>
+
+      <div id="gameEnd" class="overlay hidden">
+        <h2>Oops! Wrong Tile Babe 😅</h2>
+        <button class="restartBtn" onclick="restartGame()">Restart</button>
+      </div>
+
+      <canvas id="gameCanvas"></canvas>
+    </div>
+  </div>
+
+  <!-- VICTORY SCREEN -->
+  <div class="screen screen-victory hidden" id="screenVictory">
+    <div class="victory-screen">
+      <div class="glow-orbit"></div>
+      <div class="content">
+        <div class="header">
+          <div class="trophy">🏆</div>
+          <div class="title-group">
+            <h1>
+              You win baby.
+              <span class="title-badge">Limited Edition Reward</span>
+            </h1>
+            <p>You just unlocked 3 exclusive date coupons.</p>
+            <p class="subtitle">Tap “Reveal coupons” and tap each card to flip it.</p>
+          </div>
+        </div>
+
+        <div class="coupons-wrapper">
+          <div class="coupons-header">
+            <h2>Unlocked Coupons</h2>
+            <button class="reveal-btn" id="revealBtn">
+              <span class="icon">✨</span>
+              Reveal coupons
+            </button>
+          </div>
+
+          <div class="coupons" id="couponsGrid">
+            <!-- COUPON 1: Going out for a drink -->
+            <article class="coupon-card" data-id="coupon-1">
+              <div class="coupon-inner">
+                <div class="coupon-face coupon-front">
+                  <div class="coupon-top-row">
+                    <span class="coupon-badge">Date Coupon</span>
+                    <span class="coupon-number">No. 01 / 03</span>
+                  </div>
+                  <div>
+                    <h3 class="coupon-title">Drinks Together</h3>
+                    <p class="coupon-subtitle">
+                      This coupon is valid for one night out to grab a drink together,
+                      at a place of your choice.
+                    </p>
+                  </div>
+                  <div class="coupon-meta">
+                    <div class="coupon-status" data-status>
+                      <span class="coupon-status-dot"></span>
+                      <span>Ready to use</span>
+                    </div>
+                    <div class="coupon-expire">Use whenever you want 💛</div>
+                  </div>
+                </div>
+                <div class="coupon-face coupon-back">
+                  <div>
+                    <h3>Drinks Date Night</h3>
+                    <p>
+                      You choose the bar, café or cozy place. I pay, I drive, and
+                      I owe you my full attention all night.
+                    </p>
+                    <p class="hint">Tap “Mark as used” after we go out. Deal? 🥂</p>
+                  </div>
+                  <button type="button" class="mark-used-btn">
+                    <span class="icon">✔️</span>
+                    <span class="label">Mark as used</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- COUPON 2: Movie night -->
+            <article class="coupon-card" data-id="coupon-2">
+              <div class="coupon-inner">
+                <div class="coupon-face coupon-front">
+                  <div class="coupon-top-row">
+                    <span class="coupon-badge">Date Coupon</span>
+                    <span class="coupon-number">No. 02 / 03</span>
+                  </div>
+                  <div>
+                    <h3 class="coupon-title">Movie Night</h3>
+                    <p class="coupon-subtitle">
+                      This coupon is valid for one complete movie night:
+                      your choice of movies, snacks and comfy vibes.
+                    </p>
+                  </div>
+                  <div class="coupon-meta">
+                    <div class="coupon-status" data-status>
+                      <span class="coupon-status-dot"></span>
+                      <span>Ready to use</span>
+                    </div>
+                    <div class="coupon-expire">Snacks included 🍿</div>
+                  </div>
+                </div>
+                <div class="coupon-face coupon-back">
+                  <div>
+                    <h3>Perfect Movie Marathon</h3>
+                    <p>
+                      You pick the movies, the order and the snacks.
+                      I promise no complaining, no phone distractions and unlimited cuddles.
+                    </p>
+                    <p class="hint">Tap “Mark as used” when the movie night is over. 🎬</p>
+                  </div>
+                  <button type="button" class="mark-used-btn">
+                    <span class="icon">✔️</span>
+                    <span class="label">Mark as used</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- COUPON 3: Special “I can't say no” coupon -->
+            <article class="coupon-card" data-id="coupon-3">
+              <div class="coupon-inner">
+                <div class="coupon-face coupon-front">
+                  <div class="coupon-top-row">
+                    <span class="coupon-badge">Special Coupon</span>
+                    <span class="coupon-number">No. 03 / 03</span>
+                  </div>
+                  <div>
+                    <h3 class="coupon-title">Mystery Wish</h3>
+                    <p class="coupon-subtitle">
+                      This is a special coupon: you ask for something,
+                      and I am not allowed to say no.
+                    </p>
+                  </div>
+                  <div class="coupon-meta">
+                    <div class="coupon-status" data-status>
+                      <span class="coupon-status-dot"></span>
+                      <span>One-time magic</span>
+                    </div>
+                    <div class="coupon-expire">Use with care ✨</div>
+                  </div>
+                </div>
+                <div class="coupon-face coupon-back">
+                  <div>
+                    <h3>Your Special Wish</h3>
+                    <p>
+                      You can ask for anything you want: a date idea, a surprise,
+                      an adventure, something sweet, something bold…
+                      and I promise I will not say no.
+                    </p>
+                    <p class="hint">
+                      One time only. When you decide to use it, tell me:
+                      “I’m using my special coupon.”
+                    </p>
+                  </div>
+                  <button type="button" class="mark-used-btn">
+                    <span class="icon">💫</span>
+                    <span class="label">Mark as used</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="footer-row">
+          <div class="hint">
+            <span class="icon">🕹️</span>
+            <span>Tap a card to flip it. Back side = extra details + used status.</span>
+          </div>
+          <div class="disclaimer">
+            All coupons are real.<br />
+            No rage-quitting and no take-backs allowed. 💖
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUDIO (música e error) -->
+  <audio id="bgMusic" src="idea10.mp3" preload="auto" loop></audio>
+  <audio id="errorSound" src="error.mp3" preload="auto"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>

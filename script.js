@@ -224,7 +224,7 @@ function handleCorrectTap(index) {
   }
 
   // Win at 80 points
-  if (score >= 80) {
+  if (score >= 50) {
     winGame();
   }
 }
